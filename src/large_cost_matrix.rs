@@ -146,10 +146,7 @@ impl CostMatrixSet for LargeCostMatrix {
 
 impl CostMatrixGet for LargeCostMatrix {
     fn get_xy(&mut self, xy: RoomXY) -> u8 {
-        match u8::try_from(LargeCostMatrix::get(self, xy)) {
-            Ok(var) => var,
-            Err(_) => u8::MAX,
-        }
+        u8::try_from(LargeCostMatrix::get(self, xy)).unwrap_or(u8::MAX)
     }
 }
 
