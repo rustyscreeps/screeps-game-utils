@@ -45,16 +45,16 @@ impl LargeCostMatrix {
     }
 
     // # Notes
-    // This method does no bounds checking for the passed-in `RoomXY`, you may use
-    // `RoomXY::unchecked_new` to skip all bounds checking.
+    // This method does no bounds checking for the passed-in `RoomXY`, you may
+    // use `RoomXY::unchecked_new` to skip all bounds checking.
     #[inline]
     pub fn set(&mut self, xy: RoomXY, val: u16) {
         self[xy] = val;
     }
 
     // # Notes
-    // This method does no bounds checking for the passed-in `RoomXY`, you may use
-    // `RoomXY::unchecked_new` to skip all bounds checking.
+    // This method does no bounds checking for the passed-in `RoomXY`, you may
+    // use `RoomXY::unchecked_new` to skip all bounds checking.
     #[inline]
     pub fn get(&self, xy: RoomXY) -> u16 {
         self[xy]
@@ -146,10 +146,7 @@ impl CostMatrixSet for LargeCostMatrix {
 
 impl CostMatrixGet for LargeCostMatrix {
     fn get_xy(&mut self, xy: RoomXY) -> u8 {
-        match u8::try_from(LargeCostMatrix::get(self, xy)) {
-            Ok(var) => var,
-            Err(_) => u8::MAX,
-        }
+        u8::try_from(LargeCostMatrix::get(self, xy)).unwrap_or(u8::MAX)
     }
 }
 

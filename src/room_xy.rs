@@ -8,7 +8,8 @@ use crate::room_coordinate::{range_exclusive, range_inclusive};
 // major axis.
 #[derive(Debug, Clone)]
 struct PairIter {
-    // SAFETY INVARIANT: forward.1 and backward.1 are within b_min..=b_max when !done
+    // SAFETY INVARIANT: forward.1 and backward.1 are within b_min..=b_max when
+    // !done
     b_min: RoomCoordinate,
     b_max: RoomCoordinate,
     // SAFETY INVARIANT: forward <= backward, by lex order, when !done
@@ -24,8 +25,9 @@ impl PairIter {
             b_max: max.1,
             forward: min,
             backward: max,
-            // SAFETY INVARIANT: if this is false, then the b_min/b_max criterion is true,
-            // and max (backward) is lex-order >= min (forward).
+            // SAFETY INVARIANT: if this is false, then the b_min/b_max
+            // criterion is true, and max (backward) is lex-order >= min
+            // (forward).
             done: max.0 < min.0 || max.1 < min.1,
         }
     }
@@ -44,8 +46,8 @@ impl Iterator for PairIter {
         if self.forward == self.backward {
             self.done = true;
         } else if self.forward.1 == self.b_max {
-            // SAFETY: self.backward.1 <= self.b_max, so self.forward.0 < self.backward.0,
-            // meaning we can increment by 1.
+            // SAFETY: self.backward.1 <= self.b_max, so self.forward.0 <
+            // self.backward.0, meaning we can increment by 1.
             self.forward = (
                 unsafe { RoomCoordinate::unchecked_new(self.forward.0.u8() + 1) },
                 self.b_min,
@@ -147,8 +149,8 @@ impl DoubleEndedIterator for PairIter {
         if self.backward == self.forward {
             self.done = true;
         } else if self.backward.1 == self.b_min {
-            // SAFETY: self.forward.1 >= self.b_min, so self.forward.0 < self.backward.0,
-            // meaning we can decrement by 1.
+            // SAFETY: self.forward.1 >= self.b_min, so self.forward.0 <
+            // self.backward.0, meaning we can decrement by 1.
             self.backward = (
                 unsafe { RoomCoordinate::unchecked_new(self.backward.0.u8() - 1) },
                 self.b_max,
