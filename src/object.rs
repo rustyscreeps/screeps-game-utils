@@ -24,8 +24,8 @@ mod test {
 
     #[test]
     fn id_to_datetime() {
-        // Creep Worker12129506 is legendary: the oldest known creep on MMO - forever
-        // renewed by Orlet, long may he *pew!*
+        // Creep Worker12129506 is legendary: the oldest known creep on MMO -
+        // forever renewed by Orlet, long may he *pew!*
         let id = RawObjectId::from_str("5bb64cc4f1ee994d0023982b").unwrap();
         // The start of the creep's ID, 5bb64cc4, corresponds to a timestamp of
         // Thu Oct 04 2018 17:24:20 GMT+0000

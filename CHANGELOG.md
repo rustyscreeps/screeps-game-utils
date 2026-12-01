@@ -4,7 +4,7 @@ Unreleased
 0.24.0 (2026-11-30)
 ===================
 
-- Updated to 0.23 of screeps-game-api crate
+- Updated to 0.24 of screeps-game-api crate
 - Fix offline map deserialization failing on non-integer source and mineral amounts
 
 0.23.0 (2025-04-09)

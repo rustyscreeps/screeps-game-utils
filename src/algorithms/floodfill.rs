@@ -42,8 +42,8 @@ pub fn numerical_floodfill(
     // Add all the valid neighbors of the origin positions to the queue to be
     // visited
     for current_position in origins {
-        // The current origin position is trivially reachable from the set of origin
-        // positions
+        // The current origin position is trivially reachable from the set of
+        // origin positions
         output_cm.set(*current_position, 0);
 
         // We've visited this origin position
@@ -51,8 +51,8 @@ pub fn numerical_floodfill(
 
         let neighbor_distance = 1;
 
-        // Check each neighbor of the current origin position for validity and add it to
-        // the queue to be checked
+        // Check each neighbor of the current origin position for validity and
+        // add it to the queue to be checked
         Direction::iter()
             .filter_map(|dir| current_position.checked_add_direction(*dir))
             .filter(|position| obstacles.get(*position) == 0)
@@ -79,11 +79,13 @@ pub fn numerical_floodfill(
             // Mark current position as visited
             seen.set(current_position, 1);
 
-            // Get the current distance value to increment for unvisited neighbors
+            // Get the current distance value to increment for unvisited
+            // neighbors
             let current_distance = output_cm.get(current_position);
             let neighbor_distance = current_distance + 1;
 
-            // Get list of valid neighbors and add them to the queue to be visited
+            // Get list of valid neighbors and add them to the queue to be
+            // visited
             Direction::iter()
                 .filter_map(|dir| current_position.checked_add_direction(*dir))
                 .filter(|position| obstacles.get(*position) == 0)
@@ -93,7 +95,8 @@ pub fn numerical_floodfill(
                         queue.push_back(position);
                         seen.set(position, 1);
 
-                        // Only update the position distance if it hasn't already been set
+                        // Only update the position distance if it hasn't
+                        // already been set
                         if output_cm.get(position) == u16::MAX {
                             output_cm.set(position, neighbor_distance);
                         }

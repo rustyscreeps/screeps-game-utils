@@ -193,8 +193,8 @@ where
             };
             data[i].write(value);
         }
-        // SAFETY: we've initialized all the bytes, because we know we had 2500 to start
-        // with
+        // SAFETY: we've initialized all the bytes, because we know we had 2500
+        // to start with
         Ok(LocalRoomTerrain::new_from_bits(unsafe {
             std::mem::transmute::<Box<[MaybeUninit<u8>; ROOM_AREA]>, Box<[u8; ROOM_AREA]>>(data)
         }))
